@@ -1,6 +1,6 @@
 export default function CanvasControls({ canUndo, canRedo, undo, redo, clearCanvas }) {
   const handleClear = () => {
-    if (window.confirm('Clear the whole design and start over?')) {
+    if (window.confirm('Hele ontwerp wissen en opnieuw beginnen?')) {
       clearCanvas();
     }
   };
@@ -10,14 +10,14 @@ export default function CanvasControls({ canUndo, canRedo, undo, redo, clearCanv
       <h2>Canvas</h2>
       <div className="btn-row" style={{ marginBottom: 8 }}>
         <button className="btn" onClick={undo} disabled={!canUndo}>
-          ↶ Undo
+          ↶ Ongedaan maken
         </button>
         <button className="btn" onClick={redo} disabled={!canRedo}>
-          ↷ Redo
+          ↷ Opnieuw
         </button>
       </div>
       <button className="btn btn-danger btn-block" onClick={handleClear}>
-        Clear canvas
+        Canvas wissen
       </button>
     </div>
   );

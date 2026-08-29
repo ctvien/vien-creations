@@ -12,6 +12,17 @@ function capitalize(value) {
   return typeof value === 'string' && value ? value.charAt(0).toUpperCase() + value.slice(1) : '';
 }
 
+function normalizeModes(raw) {
+  const modes = raw && typeof raw === 'object' ? raw : {};
+  const pick = (key) => {
+    const mode = modes[key];
+    return mode && typeof mode === 'object'
+      ? { priceLabel: typeof mode.price_label === 'string' ? mode.price_label : null }
+      : null;
+  };
+  return { text: pick('text'), own_design: pick('own_design'), picture: pick('picture') };
+}
+
 function normalize(data) {
   if (!data) return DEFAULT_PRODUCT_CONFIG;
 
@@ -32,6 +43,7 @@ function normalize(data) {
     backgroundImageUrl: typeof data.background_image_url === 'string' && data.background_image_url
       ? data.background_image_url
       : null,
+    modes: data.modes ? normalizeModes(data.modes) : DEFAULT_PRODUCT_CONFIG.modes,
   };
 }
 

@@ -34,13 +34,13 @@ export default function TextPanel({ selectedObject, addText, applyFontToSelectio
 
   return (
     <div className="section">
-      <h2>Text</h2>
+      <h2>Tekst</h2>
       <div className="field">
-        <label htmlFor="text-input">Add text</label>
+        <label htmlFor="text-input">Tekst toevoegen</label>
         <input
           id="text-input"
           type="text"
-          placeholder="e.g. Happy Birthday"
+          placeholder="bijv. Gefeliciteerd"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
@@ -50,7 +50,7 @@ export default function TextPanel({ selectedObject, addText, applyFontToSelectio
       </div>
       <div className="field">
         <label htmlFor="font-select">
-          Font {selectedIsText && <em>(editing selection)</em>}
+          Lettertype {selectedIsText && <em>(selectie bewerken)</em>}
         </label>
         <select id="font-select" value={font} onChange={(e) => handleFontChange(e.target.value)}>
           {FONT_OPTIONS.map((f) => (
@@ -61,7 +61,7 @@ export default function TextPanel({ selectedObject, addText, applyFontToSelectio
         </select>
       </div>
       <div className="field">
-        <label htmlFor="font-size">Font size ({fontSize}px)</label>
+        <label htmlFor="font-size">Lettergrootte ({fontSize}px)</label>
         <input
           id="font-size"
           type="number"
@@ -72,7 +72,7 @@ export default function TextPanel({ selectedObject, addText, applyFontToSelectio
         />
       </div>
       <button className="btn btn-primary btn-block" onClick={handleAdd} disabled={!draft.trim()}>
-        + Add text to coaster
+        + Tekst toevoegen aan ontwerp
       </button>
     </div>
   );

@@ -18,9 +18,9 @@ export default function ImagePanel({ addImage }) {
 
   return (
     <div className="section">
-      <h2>Image</h2>
+      <h2>Afbeelding</h2>
       <label className="file-drop">
-        {busy ? 'Processing…' : 'Click to upload a JPG or PNG'}
+        {busy ? 'Bezig met verwerken…' : 'Klik om een JPG of PNG te uploaden'}
         <input
           ref={inputRef}
           type="file"
@@ -30,9 +30,9 @@ export default function ImagePanel({ addImage }) {
         />
       </label>
       <p className="export-note">
-        Images are converted to grayscale automatically, matching how they'll
-        look once engraved. You'll get a warning if the resolution is too low
-        for its size on the coaster.
+        Afbeeldingen worden automatisch omgezet naar grijstinten, zoals ze er
+        na gravure uit zullen zien. Je krijgt een waarschuwing als de
+        resolutie te laag is voor het formaat op het product.
       </p>
     </div>
   );

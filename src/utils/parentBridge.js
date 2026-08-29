@@ -7,6 +7,7 @@
 //     (vien_init) — optional; defaults to PRODUCT_TYPE if it never arrives
 
 const DESIGN_COMPLETE_TYPE = 'vien_design_complete';
+const MODE_SELECTED_TYPE = 'vien_mode_selected';
 const INIT_TYPE = 'vien_init';
 
 // Restrict which origin postMessage targets in production by setting
@@ -27,6 +28,14 @@ export function notifyParentDesignComplete({ referenceCode, previewImageUrl, pro
     },
     TARGET_ORIGIN
   );
+}
+
+// Tells the parent which engraving mode the customer locked in, so the
+// WordPress page's own JS can select the matching WooCommerce product
+// variation (and therefore price) — see the plugin's vien-configurator.js.
+export function notifyParentModeSelected(mode) {
+  if (window.parent === window) return; // not embedded — nothing to notify
+  window.parent.postMessage({ type: MODE_SELECTED_TYPE, mode }, TARGET_ORIGIN);
 }
 
 // Subscribes to an init message from the parent page telling us which

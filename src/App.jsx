@@ -1,6 +1,9 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useCoasterCanvas } from './hooks/useCoasterCanvas';
 import { useProductConfig } from './hooks/useProductConfig';
+import { notifyParentModeSelected } from './utils/parentBridge';
+import { MODE_TEXT, MODE_OWN_DESIGN, MODE_PICTURE, MODE_OPTIONS } from './constants';
+import ModeSelect from './components/ModeSelect';
 import TextPanel from './components/TextPanel';
 import ImagePanel from './components/ImagePanel';
 import SelectionPanel from './components/SelectionPanel';
@@ -20,17 +23,47 @@ export default function App() {
   if (!productConfig) {
     return (
       <div className="app app-loading">
-        <p>Loading designer…</p>
+        <p>Ontwerp wordt geladen…</p>
       </div>
     );
   }
 
-  return <ConfiguratorApp productConfig={productConfig} />;
+  return <ModeGate productConfig={productConfig} />;
 }
 
-function ConfiguratorApp({ productConfig }) {
+// Second gate, same rationale as the one above: which engraving mode the
+// customer picked determines which tool(s) the designer should even show,
+// so — for a product that actually offers a choice — nothing below this
+// mounts until that's settled. Products with no modes configured at all
+// (pre-feature simple products, or an older plugin version) skip the gate
+// entirely and behave exactly as before.
+function ModeGate({ productConfig }) {
+  const [mode, setMode] = useState(null);
+  const hasAnyMode = Object.values(productConfig.modes).some(Boolean);
+
+  if (hasAnyMode && !mode) {
+    return (
+      <ModeSelect
+        modes={productConfig.modes}
+        productLabel={productConfig.productLabel}
+        onSelect={(selected) => {
+          notifyParentModeSelected(selected);
+          setMode(selected);
+        }}
+      />
+    );
+  }
+
+  return <ConfiguratorApp productConfig={productConfig} mode={hasAnyMode ? mode : null} />;
+}
+
+function ConfiguratorApp({ productConfig, mode }) {
   const canvasElRef = useRef(null);
   const canvas = useCoasterCanvas(canvasElRef, productConfig);
+
+  const showText = mode === null || mode === MODE_TEXT;
+  const showImage = mode === null || mode === MODE_OWN_DESIGN || mode === MODE_PICTURE;
+  const modeLabel = MODE_OPTIONS.find((option) => option.key === mode)?.label;
 
   return (
     <div className="app">
@@ -38,19 +71,21 @@ function ConfiguratorApp({ productConfig }) {
         <h1>Vien Creations</h1>
         <span className="subtitle">
           {productConfig.productLabel} designer · {productConfig.widthMm}×
-          {productConfig.heightMm}mm · safe zone inset{' '}
-          {productConfig.safeZoneInsetMm}mm
+          {productConfig.heightMm}mm · veilige zone {productConfig.safeZoneInsetMm}mm
+          {modeLabel ? ` · ${modeLabel}` : ''}
         </span>
       </header>
       <div className="app-body">
         <aside className="panel panel-left">
-          <TextPanel
-            selectedObject={canvas.selectedObject}
-            addText={canvas.addText}
-            applyFontToSelection={canvas.applyFontToSelection}
-            applyFontSizeToSelection={canvas.applyFontSizeToSelection}
-          />
-          <ImagePanel addImage={canvas.addImage} />
+          {showText && (
+            <TextPanel
+              selectedObject={canvas.selectedObject}
+              addText={canvas.addText}
+              applyFontToSelection={canvas.applyFontToSelection}
+              applyFontSizeToSelection={canvas.applyFontSizeToSelection}
+            />
+          )}
+          {showImage && <ImagePanel addImage={canvas.addImage} />}
         </aside>
 
         <main>

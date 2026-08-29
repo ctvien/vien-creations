@@ -441,7 +441,7 @@ export function useCoasterCanvas(canvasElRef, productConfig) {
       setSaveError(
         err instanceof DesignSubmitError
           ? err.message
-          : 'Something went wrong saving your design. Please try again.'
+          : 'Er ging iets mis bij het opslaan van je ontwerp. Probeer het opnieuw.'
       );
       setSaveStatus('error');
     }

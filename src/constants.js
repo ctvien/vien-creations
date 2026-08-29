@@ -11,7 +11,29 @@ export const DEFAULT_PRODUCT_CONFIG = {
   heightMm: 90,
   safeZoneInsetMm: 5,
   backgroundImageUrl: null, // null -> fall back to the built-in wood gradient
+  // All three modes available with no price shown — the standalone-dev
+  // fallback, and also what an older (not-yet-updated) WordPress plugin's
+  // vien_init resolves to, since it never sends a modes field at all.
+  modes: {
+    text: { priceLabel: null },
+    own_design: { priceLabel: null },
+    picture: { priceLabel: null },
+  },
 };
+
+// The three engraving modes a customer picks between before the canvas
+// appears. Picking one locks the toolbar to just the relevant tool(s) —
+// see App.jsx — since which one is chosen also drives which WooCommerce
+// product variation (and therefore price) the parent page selects.
+export const MODE_TEXT = 'text';
+export const MODE_OWN_DESIGN = 'own_design';
+export const MODE_PICTURE = 'picture';
+
+export const MODE_OPTIONS = [
+  { key: MODE_TEXT, label: 'Alleen tekst', description: 'Gebruik alleen de teksttool.' },
+  { key: MODE_OWN_DESIGN, label: 'Eigen ontwerp', description: 'Upload je eigen ontwerp of logo.' },
+  { key: MODE_PICTURE, label: 'Foto', description: 'Upload een foto om te laten graveren.' },
+];
 
 // On-screen rendering scale. The Fabric canvas is built at this resolution
 // (px per mm) for comfortable editing; high-res export uses a multiplier
