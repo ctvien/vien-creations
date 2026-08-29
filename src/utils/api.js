@@ -21,13 +21,13 @@ export async function submitDesign({ previewBlob, productionBlob, productType })
     response = await fetch('/api/designs', { method: 'POST', body: formData });
   } catch (cause) {
     throw new DesignSubmitError(
-      'Could not reach the server. Check your connection and try again.',
+      'Kan de server niet bereiken. Controleer je verbinding en probeer het opnieuw.',
       { cause }
     );
   }
 
   if (!response.ok) {
-    let message = `Save failed (HTTP ${response.status}).`;
+    let message = `Opslaan mislukt (HTTP ${response.status}).`;
     try {
       const body = await response.json();
       if (body?.error) message = body.error;

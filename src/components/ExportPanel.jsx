@@ -3,7 +3,7 @@ export default function ExportPanel({ hasContent, saveStatus, saveError, referen
 
   return (
     <div className="section">
-      <h2>Save design</h2>
+      <h2>Ontwerp opslaan</h2>
 
       {saveStatus !== 'success' && (
         <>
@@ -12,32 +12,32 @@ export default function ExportPanel({ hasContent, saveStatus, saveError, referen
             onClick={confirmDesign}
             disabled={!hasContent || saving}
           >
-            {saving ? 'Saving…' : 'Confirm design'}
+            {saving ? 'Bezig met opslaan…' : 'Ontwerp bevestigen'}
           </button>
           <p className="export-note">
             {hasContent
-              ? 'Saves a high-res preview and a production file for the laser workflow, and gives you a reference code to use at checkout.'
-              : 'Add some text or an image to the coaster before saving.'}
+              ? 'Slaat een preview in hoge resolutie en een productiebestand voor de laser op, en geeft je een referentiecode voor bij het afrekenen.'
+              : 'Voeg eerst tekst of een afbeelding toe voordat je opslaat.'}
           </p>
         </>
       )}
 
       {saveStatus === 'error' && (
         <div className="warning-banner" style={{ marginTop: 10 }}>
-          ⚠ {saveError} Your design hasn't been lost — it's still right here, just retry when ready.
+          ⚠ {saveError} Je ontwerp is niet verloren gegaan — het staat hier nog, probeer het opnieuw wanneer je klaar bent.
         </div>
       )}
 
       {saveStatus === 'success' && (
         <div className="reference-code reference-code-success">
-          <div className="meta">Your design is saved</div>
+          <div className="meta">Je ontwerp is opgeslagen</div>
           <div className="code">{referenceCode}</div>
           <p className="export-note">
-            You'll see this code again at checkout — screenshot it or write it
-            down.
+            Je ziet deze code terug bij het afrekenen — maak een screenshot of
+            schrijf hem op.
           </p>
           <button className="btn btn-block" style={{ marginTop: 10 }} onClick={confirmDesign}>
-            Save changes as a new design
+            Wijzigingen opslaan als nieuw ontwerp
           </button>
         </div>
       )}

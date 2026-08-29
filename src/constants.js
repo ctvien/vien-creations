@@ -1,16 +1,45 @@
-// Phase 1: single product. Sent to the backend as designs.product_type so
-// the schema is ready for more products later without a migration.
-export const PRODUCT_TYPE = 'coaster';
+// Phase 3+: which product to render — physical size, safe-zone inset, and
+// background photo — comes from the WordPress parent page via a vien_init
+// postMessage (see useProductConfig), since the plugin now supports more
+// than one product. This is the fallback used for standalone dev/testing
+// when no parent ever sends one, and the shape every real vien_init
+// payload gets normalized into.
+export const DEFAULT_PRODUCT_CONFIG = {
+  productType: 'coaster',
+  productLabel: 'Coaster',
+  widthMm: 90,
+  heightMm: 90,
+  safeZoneInsetMm: 5,
+  backgroundImageUrl: null, // null -> fall back to the built-in wood gradient
+  // All three modes available with no price shown — the standalone-dev
+  // fallback, and also what an older (not-yet-updated) WordPress plugin's
+  // vien_init resolves to, since it never sends a modes field at all.
+  modes: {
+    text: { priceLabel: null },
+    own_design: { priceLabel: null },
+    picture: { priceLabel: null },
+  },
+};
 
-// Physical dimensions of the coaster product (Phase 1: single square coaster)
-export const COASTER_SIZE_MM = 90;
-export const SAFE_ZONE_INSET_MM = 5;
+// The three engraving modes a customer picks between before the canvas
+// appears. Picking one locks the toolbar to just the relevant tool(s) —
+// see App.jsx — since which one is chosen also drives which WooCommerce
+// product variation (and therefore price) the parent page selects.
+export const MODE_TEXT = 'text';
+export const MODE_OWN_DESIGN = 'own_design';
+export const MODE_PICTURE = 'picture';
+
+export const MODE_OPTIONS = [
+  { key: MODE_TEXT, label: 'Alleen tekst', description: 'Gebruik alleen de teksttool.' },
+  { key: MODE_OWN_DESIGN, label: 'Eigen ontwerp', description: 'Upload je eigen ontwerp of logo.' },
+  { key: MODE_PICTURE, label: 'Foto', description: 'Upload een foto om te laten graveren.' },
+];
 
 // On-screen rendering scale. The Fabric canvas is built at this resolution
 // (px per mm) for comfortable editing; high-res export uses a multiplier
-// on top of this, so the interactive canvas never needs to be huge.
+// on top of this, so the interactive canvas never needs to be huge. Applies
+// uniformly regardless of which product is loaded.
 export const SCREEN_PX_PER_MM = 8;
-export const CANVAS_SIZE_PX = COASTER_SIZE_MM * SCREEN_PX_PER_MM; // 720px
 
 // Export quality target for the customer-preview PNG.
 export const EXPORT_DPI = 300;

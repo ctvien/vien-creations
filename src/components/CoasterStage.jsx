@@ -12,14 +12,15 @@ export default function CoasterStage({
       <div className="warnings">
         {outOfBoundsWarning && (
           <div className="warning-banner">
-            ⚠ One or more elements extend outside the dashed engraving-safe
-            zone.
+            ⚠ Een of meer elementen steken buiten de gestippelde
+            gravure-veilige zone uit.
           </div>
         )}
         {lowResWarning && (
           <div className="warning-banner">
-            ⚠ An uploaded image is below ~150 DPI at its current size — it
-            may look soft once engraved. Try a higher-res image or shrink it.
+            ⚠ Een geüploade afbeelding heeft minder dan ~150 DPI op het
+            huidige formaat — ze kan er vaag uitzien na gravure. Gebruik een
+            afbeelding met hogere resolutie of maak hem kleiner.
           </div>
         )}
       </div>
