@@ -114,9 +114,6 @@ export default function CalculatorApp() {
             </button>
           ))}
         </nav>
-        <a className="header-link" href="/">
-          Coaster designer →
-        </a>
       </header>
 
       {PRODUCT_TABS.has(tab) && (

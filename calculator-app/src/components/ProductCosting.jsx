@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { charmPrice, consumerSale, machineCostPerHour, priceForMargin } from '../lib/calc';
 import { money, pct, uid } from '../lib/format';
 import { marketForProduct } from '../lib/marketForProduct';
@@ -16,7 +15,7 @@ export default function ProductCosting({ product, update, settings, channels, ov
   const targetCharm = charmPrice(target);
   const { st } = marketForProduct(product, comparables, settings);
 
-  const curve = useMemo(() => {
+  const curve = (() => {
     const lo = Math.max(0.5, Math.min(breakEven * 0.7, product.priceGross * 0.6, st?.min ?? Infinity));
     const hiCandidates = [product.priceGross * 1.6, Number.isFinite(target) ? target * 1.2 : 0, st?.max ?? 0];
     const hi = Math.max(...hiCandidates);
@@ -26,7 +25,7 @@ export default function ProductCosting({ product, update, settings, channels, ov
       const s = consumerSale(product, settings, channel, { overhead, priceGross: price });
       return { price, profit: s.profit, margin: s.marginPct };
     });
-  }, [product, settings, channel, overhead, breakEven, target, st]);
+  })();
 
   const segments = [
     { key: 'materials', value: sale.cost.materials },

@@ -1,0 +1,26 @@
+{
+  "name": "vien-calculator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Vien Creations cost, profit and market price calculator (standalone)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "test": "node --test src/lib/*.test.js server/src/*.test.js",
+    "server": "node --watch server/src/server.js",
+    "start": "node server/src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.4",
+    "oxlint": "^1.75.0",
+    "vite": "^8.2.0"
+  }
+}

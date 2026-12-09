@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { parseDecimal } from '../lib/format';
 
 /**
@@ -6,12 +6,9 @@ import { parseDecimal } from '../lib/format';
  * ("12," mid-typing) without the value jumping around. Commits numbers only.
  */
 export function NumField({ label, value, onChange, prefix, suffix, step = 'any', min, hint, compact }) {
-  const [text, setText] = useState(formatForInput(value));
-  const [focused, setFocused] = useState(false);
-
-  useEffect(() => {
-    if (!focused) setText(formatForInput(value));
-  }, [value, focused]);
+  // While editing, show the raw text being typed; otherwise show the value.
+  const [draft, setDraft] = useState(null);
+  const text = draft ?? formatForInput(value);
 
   const input = (
     <span className="num-input">
@@ -22,13 +19,10 @@ export function NumField({ label, value, onChange, prefix, suffix, step = 'any',
         value={text}
         step={step}
         aria-label={compact ? label : undefined}
-        onFocus={() => setFocused(true)}
-        onBlur={() => {
-          setFocused(false);
-          setText(formatForInput(value));
-        }}
+        onFocus={() => setDraft(formatForInput(value))}
+        onBlur={() => setDraft(null)}
         onChange={(e) => {
-          setText(e.target.value);
+          setDraft(e.target.value);
           const parsed = parseDecimal(e.target.value);
           if (Number.isFinite(parsed)) onChange(min != null ? Math.max(min, parsed) : parsed);
         }}

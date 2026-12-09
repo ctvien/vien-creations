@@ -20,9 +20,6 @@ export default function App() {
           Coaster designer · {COASTER_SIZE_MM}×{COASTER_SIZE_MM}mm · safe zone
           inset {SAFE_ZONE_INSET_MM}mm
         </span>
-        <a className="header-link" href="/calculator.html">
-          Cost &amp; price calculator →
-        </a>
       </header>
       <div className="app-body">
         <aside className="panel panel-left">

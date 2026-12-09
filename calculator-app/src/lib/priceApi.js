@@ -11,7 +11,7 @@ export async function fetchPrice(url) {
       body: JSON.stringify({ url }),
     });
   } catch {
-    const err = new Error('Could not reach the backend. Start it with "npm run dev" in /server to read prices from web pages.');
+    const err = new Error('Could not reach the backend. Start it with "npm run server" to read prices from web pages.');
     err.offline = true;
     throw err;
   }
@@ -20,7 +20,7 @@ export async function fetchPrice(url) {
     body = await res.json();
   } catch {
     // Vite answers 404/500 HTML when the backend isn't running behind the proxy.
-    const err = new Error('The price reader backend is not running. Start it with "npm run dev" in /server.');
+    const err = new Error('The price reader server is not running. Start it with "npm run server".');
     err.offline = true;
     throw err;
   }
