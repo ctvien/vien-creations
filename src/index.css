@@ -65,6 +65,14 @@ select {
   letter-spacing: -0.2px;
 }
 
+.app-header .header-link {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 .app-header .subtitle {
   font-size: 13px;
   color: var(--text-muted);
